@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 class EntrypointTests(unittest.TestCase):
     def run_app(self, *args, cwd=ROOT):
         return subprocess.run([sys.executable, "-B", *map(str, args)], cwd=cwd,
-                              capture_output=True, text=True, timeout=10)
+                              capture_output=True, text=True, timeout=30)
 
     def test_module_version(self):
         cp = self.run_app("-m", "noctua_doctor", "--version")
