@@ -1,0 +1,27 @@
+NOCTUA / DOCTOR  0.4.0
+Read-only MCP diagnostics   |   redacted by design
+Mode: static-only
+
+  SERVER 01 / STDIO
+    [PASS   ] COMMAND_FOUND: Configured executable is available to this process.
+    [INFO   ] NO_EXECUTION: Server command was not launched; MCP handshake, package dependencies and tool behavior remain unverified.
+
+  SERVER 02 / STDIO
+    [WARNING] LITERAL_ENV_SECRET: Possible credential stored directly in the configuration's environment table. Prefer a supported secret reference.
+    [ERROR  ] COMMAND_NOT_FOUND: Executable is not available on PATH or at the configured path on this machine.
+    [INFO   ] NO_EXECUTION: Server command was not launched; MCP handshake, package dependencies and tool behavior remain unverified.
+
+  SERVER 03 / HTTP
+    [PASS   ] URL_VALID: Endpoint has valid HTTP(S) syntax.
+    [INFO   ] NETWORK_NOT_TESTED: Endpoint was not contacted. TCP and MCP checks require explicit opt-in.
+
+  SERVER 04 / HTTP
+    [PASS   ] URL_VALID: Endpoint has valid HTTP(S) syntax.
+    [WARNING] URL_MAY_CONTAIN_SECRET: Endpoint contains user information, query parameters or a fragment; these may expose credentials. URL omitted from report.
+    [INFO   ] NETWORK_NOT_TESTED: Endpoint was not contacted. TCP and MCP checks require explicit opt-in.
+
+  SERVER 05 / DISABLED
+    [INFO   ] DISABLED: Server is marked disabled; launch and connection checks skipped.
+
+SUMMARY | 1 error / 2 warning / 3 pass / 5 info
+This report is a limited preflight; even successful MCP initialization is not proof of tool behavior or server security.

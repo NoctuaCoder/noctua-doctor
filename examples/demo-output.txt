@@ -1,0 +1,13 @@
+NOCTUA DOCTOR 0.4.0 | synthetic loopback only
+Default scan: no MCP requests, no configured command executed.
+01 | Possible literal secret
+  WARNING LITERAL_ENV_SECRET
+02 | Valid MCP service
+  PASS    LOCAL_TCP_OPEN
+  PASS    MCP_INITIALIZED
+03 | Ordinary HTTP service
+  PASS    LOCAL_TCP_OPEN
+  WARNING MCP_INCONCLUSIVE
+04 | Missing executable
+  ERROR   COMMAND_NOT_FOUND
+PASS: private strings omitted; no external network or real configs.

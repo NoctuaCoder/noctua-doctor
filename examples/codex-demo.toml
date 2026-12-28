@@ -1,0 +1,8 @@
+[mcp_servers.example]
+command = "python3"
+args = ["-m", "example_not_launched"]
+env_vars = ["NOCTUA_EXAMPLE_VARIABLE_NEVER_SET"]
+
+[mcp_servers.remote]
+url = "https://example.invalid/mcp"
+bearer_token_env_var = "NOCTUA_EXAMPLE_TOKEN"

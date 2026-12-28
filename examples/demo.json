@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "local-demo": {"command": "python3", "args": ["-m", "example_not_launched"]},
+    "missing-runtime": {"command": "noctua-nonexistent-executable-012345", "env": {"EXAMPLE_API_KEY": "FICTITIOUS_DEMO_VALUE_DO_NOT_USE"}},
+    "local-endpoint": {"url": "http://127.0.0.1:39999/mcp"},
+    "remote-demo": {"type": "http", "url": "https://example.invalid/mcp?token=FICTITIOUS_DEMO_TOKEN"},
+    "disabled-demo": {"enabled": false}
+  }
+}

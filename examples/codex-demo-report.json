@@ -1,0 +1,55 @@
+{
+  "tool": "Noctua Doctor",
+  "version": "0.4.0",
+  "mode": "static-only",
+  "servers": [
+    {
+      "server": 1,
+      "transport": "stdio",
+      "findings": [
+        {
+          "level": "warning",
+          "code": "FORWARDED_ENV_MISSING",
+          "message": "A forwarded variable is unset or empty in this process."
+        },
+        {
+          "level": "pass",
+          "code": "COMMAND_FOUND",
+          "message": "Configured executable is available to this process."
+        },
+        {
+          "level": "info",
+          "code": "NO_EXECUTION",
+          "message": "Server command was not launched; MCP handshake, package dependencies and tool behavior remain unverified."
+        }
+      ]
+    },
+    {
+      "server": 2,
+      "transport": "http",
+      "findings": [
+        {
+          "level": "warning",
+          "code": "TOKEN_ENV_MISSING",
+          "message": "Bearer-token environment variable is unset or empty in this process."
+        },
+        {
+          "level": "pass",
+          "code": "URL_VALID",
+          "message": "Endpoint has valid HTTP(S) syntax."
+        },
+        {
+          "level": "info",
+          "code": "NETWORK_NOT_TESTED",
+          "message": "Endpoint was not contacted. TCP and MCP checks require explicit opt-in."
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "error": 0,
+    "warning": 2,
+    "pass": 2,
+    "info": 2
+  }
+}

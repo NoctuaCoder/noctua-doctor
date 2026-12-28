@@ -1,0 +1,98 @@
+{
+  "tool": "Noctua Doctor",
+  "version": "0.4.0",
+  "mode": "static-only",
+  "servers": [
+    {
+      "server": 1,
+      "transport": "stdio",
+      "findings": [
+        {
+          "level": "pass",
+          "code": "COMMAND_FOUND",
+          "message": "Configured executable is available to this process."
+        },
+        {
+          "level": "info",
+          "code": "NO_EXECUTION",
+          "message": "Server command was not launched; MCP handshake, package dependencies and tool behavior remain unverified."
+        }
+      ]
+    },
+    {
+      "server": 2,
+      "transport": "stdio",
+      "findings": [
+        {
+          "level": "warning",
+          "code": "LITERAL_ENV_SECRET",
+          "message": "Possible credential stored directly in the configuration's environment table. Prefer a supported secret reference."
+        },
+        {
+          "level": "error",
+          "code": "COMMAND_NOT_FOUND",
+          "message": "Executable is not available on PATH or at the configured path on this machine."
+        },
+        {
+          "level": "info",
+          "code": "NO_EXECUTION",
+          "message": "Server command was not launched; MCP handshake, package dependencies and tool behavior remain unverified."
+        }
+      ]
+    },
+    {
+      "server": 3,
+      "transport": "http",
+      "findings": [
+        {
+          "level": "pass",
+          "code": "URL_VALID",
+          "message": "Endpoint has valid HTTP(S) syntax."
+        },
+        {
+          "level": "info",
+          "code": "NETWORK_NOT_TESTED",
+          "message": "Endpoint was not contacted. TCP and MCP checks require explicit opt-in."
+        }
+      ]
+    },
+    {
+      "server": 4,
+      "transport": "http",
+      "findings": [
+        {
+          "level": "pass",
+          "code": "URL_VALID",
+          "message": "Endpoint has valid HTTP(S) syntax."
+        },
+        {
+          "level": "warning",
+          "code": "URL_MAY_CONTAIN_SECRET",
+          "message": "Endpoint contains user information, query parameters or a fragment; these may expose credentials. URL omitted from report."
+        },
+        {
+          "level": "info",
+          "code": "NETWORK_NOT_TESTED",
+          "message": "Endpoint was not contacted. TCP and MCP checks require explicit opt-in."
+        }
+      ]
+    },
+    {
+      "server": 5,
+      "transport": "disabled",
+      "findings": [
+        {
+          "level": "info",
+          "code": "DISABLED",
+          "message": "Server is marked disabled; launch and connection checks skipped."
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "error": 1,
+    "warning": 2,
+    "pass": 3,
+    "info": 5
+  }
+}
