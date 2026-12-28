@@ -2,6 +2,8 @@
 ### Local MCP configuration and protocol preflight
 **v0.4.0 · MIT licensed · Python 3.11+ · zero runtime dependencies**
 
+[![Tests](https://github.com/NoctuaCoder/noctua-doctor/actions/workflows/test.yml/badge.svg)](https://github.com/NoctuaCoder/noctua-doctor/actions/workflows/test.yml)
+
 *Find configuration problems before launching an AI integration.*
 
 MCP configurations often fail for mundane reasons: the launching executable
@@ -23,17 +25,19 @@ On Windows, use `py -3.11` (or a newer installed Python) instead of `python3`.
 
 ## Install from the GitHub Release
 
-Download the wheel from [GitHub Releases](https://github.com/NoctuaCoder/noctua-doctor/releases). Create a virtual environment and install the local wheel without contacting a package index:
+Download `noctua_doctor-0.4.0-py3-none-any.whl` (and optionally `SHA256SUMS`) from [GitHub Releases](https://github.com/NoctuaCoder/noctua-doctor/releases). Create a virtual environment and install the downloaded wheel without contacting a package index:
 
 ```sh
+sha256sum -c SHA256SUMS --ignore-missing
 python3 -m venv .venv
 . .venv/bin/activate
-python -m pip install --no-index --no-deps dist/noctua_doctor-0.4.0-py3-none-any.whl
+python -m pip install --no-index --no-deps noctua_doctor-0.4.0-py3-none-any.whl
 noctua-doctor --version
 noctua-doctor examples/demo.json
 ```
 
-Windows PowerShell: create the environment with `py -3.11 -m venv .venv`, then run `.venv\Scripts\python.exe -m pip install --no-index --no-deps dist/noctua_doctor-0.4.0-py3-none-any.whl` and `.venv\Scripts\noctua-doctor.exe --version`.
+Windows PowerShell: create the environment with `py -3.11 -m venv .venv`, then run `.venv\Scripts\python.exe -m pip install --no-index --no-deps noctua_doctor-0.4.0-py3-none-any.whl` and `.venv\Scripts\noctua-doctor.exe --version`.
+*(When installing from a local git clone, the built wheel lives under `dist/`.)*
 The CLI reads the selected file. Installing does not create or change MCP configuration.
 
 ## Try from source (no installation)
